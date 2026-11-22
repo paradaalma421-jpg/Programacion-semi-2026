@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", () => {
+﻿document.addEventListener("DOMContentLoaded", () => {
     mnxAcademica.addEventListener("click", event => {
         event.preventDefault();
         const form = event.target.dataset.form;
@@ -45,6 +45,19 @@ function refrescarBusquedaAlumnos() {
     const txtBuscar = document.getElementById('txtBuscarAlumno');
     if (txtBuscar && typeof listarAlumnos === 'function') {
         listarAlumnos(txtBuscar.value);
+    }
+}
+
+async function obtenerMaterias(buscar = '') {
+    const respuesta = await fetch(`/api/Materias/buscar?buscar=${encodeURIComponent(buscar)}`),
+        materias = await respuesta.json();
+    return materias;
+}
+
+function refrescarBusquedaMaterias() {
+    const txtBuscar = document.getElementById('txtBuscarMateria');
+    if (txtBuscar && typeof listarMaterias === 'function') {
+        listarMaterias(txtBuscar.value);
     }
 }
 
